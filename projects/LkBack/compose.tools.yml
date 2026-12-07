@@ -1,0 +1,10 @@
+services:
+    lk-backend:
+        extends:
+            file: projects/compose.tools.yml
+            service: php-tools
+        build:
+            context: ../lk-backend
+            dockerfile: Dockerfile.dev
+        volumes:
+            - ../lk-backend/src:/var/www/html

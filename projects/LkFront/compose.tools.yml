@@ -1,0 +1,8 @@
+services:
+    lk-frontend:
+        extends:
+            file: projects/compose.tools.yml
+            service: tools
+        image: node:22-alpine
+        volumes:
+            - ../lk-frontend:/var/www/html

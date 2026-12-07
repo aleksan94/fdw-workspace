@@ -1,0 +1,12 @@
+services:
+    crm:
+        extends:
+            file: projects/compose.tools.yml
+            service: php-tools
+        build:
+            context: ../capybara-crm-ui/docker/8.1
+            dockerfile: Dockerfile
+            args:
+                WWWGROUP: ${WWWGROUP:-1000}
+        volumes:
+            - ../capybara-crm-ui:/var/www/html

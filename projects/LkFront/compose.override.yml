@@ -1,0 +1,6 @@
+services:
+  app:
+    environment:
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: "${FDW_LK_FRONTEND_ALLOWED_HOSTS:-}"
+    ports: !override
+      - "${FDW_LK_FRONTEND_HTTP_PORT:-${NUXT_PORT:-8080}}:${NUXT_PORT:-8080}"

@@ -1,0 +1,2 @@
+# Общие Docker-сети, которые создаёт окружение FDW.
+fordewind-network

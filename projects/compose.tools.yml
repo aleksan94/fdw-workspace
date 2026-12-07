@@ -1,0 +1,27 @@
+x-proxy-environment: &proxy-environment
+    HTTP_PROXY: ${FDW_PROXY_URL:-http://127.0.0.1:10808}
+    HTTPS_PROXY: ${FDW_PROXY_URL:-http://127.0.0.1:10808}
+    NO_PROXY: localhost,127.0.0.1
+
+services:
+    tools:
+        network_mode: host
+        user: "${WWWUSER:-1000}:${WWWGROUP:-1000}"
+        working_dir: /var/www/html
+        entrypoint: []
+        environment:
+            <<: *proxy-environment
+            HOME: /tmp
+            http_proxy: ${FDW_PROXY_URL:-http://127.0.0.1:10808}
+            https_proxy: ${FDW_PROXY_URL:-http://127.0.0.1:10808}
+            no_proxy: localhost,127.0.0.1
+            npm_config_proxy: ${FDW_PROXY_URL:-http://127.0.0.1:10808}
+            npm_config_https_proxy: ${FDW_PROXY_URL:-http://127.0.0.1:10808}
+
+    php-tools:
+        extends:
+            service: tools
+        build:
+            network: host
+            args:
+                <<: *proxy-environment

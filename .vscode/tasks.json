@@ -1,0 +1,156 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "FDW | Установить зависимости через прокси",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Собрать Docker-образ через прокси",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}",
+                "build"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Запустить проект",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}",
+                "start"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Логи проекта",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}",
+                "compose",
+                "logs",
+                "--tail",
+                "100",
+                "-f"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Статус проекта",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}",
+                "compose",
+                "ps",
+                "-a"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Восстановить зависимости",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}",
+                "repair-deps"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Обновить пароли БД",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwDatabaseProject}",
+                "rotate-db-passwords"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Выполнить команду в контейнере",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwProject}",
+                "exec",
+                "sh",
+                "-c",
+                "${input:fdwContainerCommand}"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "FDW | Запустить туннель REST API",
+            "detail": "Параметры SSH-туннеля задаются в .env.tunnel. CRM подключается через REST_API=host.docker.internal.",
+            "command": "bash",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "group": "background:network",
+                "clear": true,
+                "echo": false,
+                "showReuseMessage": false
+            },
+            "type": "process",
+            "problemMatcher": [],
+            "args": [
+                "${workspaceFolder:.workspace}/projects/start-rest-tunnel.sh"
+            ]
+        },
+        {
+            "label": "FDW | Подготовить окружение",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/prepare-environment.sh"
+            ],
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "fdwProject",
+            "type": "pickString",
+            "description": "Проект FDW",
+            "options": [
+                "CRM",
+                "LkBack",
+                "LkFront"
+            ]
+        },
+        {
+            "id": "fdwDatabaseProject",
+            "type": "pickString",
+            "description": "Проект с локальной MariaDB",
+            "options": [
+                "CRM",
+                "LkBack"
+            ]
+        },
+        {
+            "id": "fdwContainerCommand",
+            "type": "promptString",
+            "description": "Команда внутри контейнера приложения",
+            "default": "sh"
+        }
+    ]
+}

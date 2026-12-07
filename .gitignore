@@ -1,0 +1,5 @@
+/.env
+/.env.tunnel
+/.agents/
+/.aws/
+/.codex/

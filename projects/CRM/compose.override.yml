@@ -1,0 +1,16 @@
+services:
+  laravel.test:
+    ports: !override
+      - "${FDW_CRM_HTTP_PORT:-${APP_PORT:-80}}:80"
+      - "${FDW_CRM_VITE_PORT:-${VITE_PORT:-5173}}:${VITE_PORT:-5173}"
+  mysql:
+    environment:
+      MYSQL_DATABASE: "${FDW_CRM_DB_DATABASE-${DB_DATABASE}}"
+      MYSQL_USER: "${FDW_CRM_MARIADB_USER-${DB_USERNAME}}"
+      MYSQL_PASSWORD: "${FDW_CRM_DB_PASSWORD-${DB_PASSWORD}}"
+      MYSQL_ROOT_PASSWORD: "${FDW_CRM_DB_ROOT_PASSWORD-${FDW_CRM_DB_PASSWORD-${DB_PASSWORD}}}"
+    ports: !override
+      - "${FDW_CRM_DB_PORT:-${FORWARD_DB_PORT:-3306}}:3306"
+  centrifugo:
+    ports: !override
+      - "${FDW_CRM_CENTRIFUGO_PORT:-8005}:8000"
