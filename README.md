@@ -1,0 +1,33 @@
+# Локальное окружение FDW
+
+`.workspace` объединяет команды установки зависимостей, сборки и запуска CRM, бэкенда и фронтенда личного кабинета через Docker Compose.
+
+## Первый запуск
+
+Понадобятся Bash и Docker Compose. Разместите `.workspace` рядом с репозиториями `capybara-crm-ui`, `lk-backend` и `lk-frontend`. Подготовьте локальный `.env` нужного приложения по его документации.
+
+При первой настройке из каталога `.workspace` скопируйте шаблон:
+
+```bash
+cp .env.example .env
+```
+
+Укажите в `.env` адрес прокси, свободные порты и пароли локальных баз данных. Затем подготовьте Docker-сеть и запустите проект:
+
+```bash
+bash prepare-environment.sh
+bash project.sh CRM install
+bash project.sh CRM build
+bash project.sh CRM start
+bash project.sh CRM compose ps
+```
+
+Для личного кабинета используйте `LkBack` или `LkFront` вместо `CRM`.
+
+## VS Code
+
+Добавьте этот каталог в рабочую область VS Code под именем `.workspace`. Общие команды доступны как задачи с префиксом «FDW |».
+
+Если CRM нужен SSH-туннель к REST API, создайте `.env.tunnel` из [.env.tunnel.example](.env.tunnel.example), укажите параметры подключения и запустите задачу «FDW | Запустить туннель REST API». Пароль читается из файла, указанного в `SSH_PASSWORD_FILE`.
+
+Настройки Compose, портов и MariaDB описаны в [документации проектов](projects/README.md).
