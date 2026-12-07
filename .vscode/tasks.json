@@ -98,6 +98,17 @@
             "problemMatcher": []
         },
         {
+            "label": "FDW | Запустить run.php",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwDatabaseProject}",
+                "run-php"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "FDW | Запустить туннель REST API",
             "detail": "Параметры SSH-туннеля задаются в .env.tunnel. CRM подключается через REST_API=host.docker.internal.",
             "command": "bash",
