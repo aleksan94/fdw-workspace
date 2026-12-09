@@ -1,0 +1,32 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "figma": {
+      "type": "local",
+      "command": ["npx", "-y", "figma-developer-mcp", "--stdio"],
+      "environment": {
+        "FIGMA_API_KEY": "{file:./secrets/FIGMA_API_KEY}"
+      },
+      "enabled": true
+    },
+    "gitlab": {
+      "type": "local",
+      "command": ["npx", "-y", "@zereight/mcp-gitlab"],
+      "environment": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "{file:./secrets/GITLAB_PERSONAL_ACCESS_TOKEN}",
+        "GITLAB_API_URL": "https://gitlab.fdw.ru",
+        "GITLAB_TOOL_PROFILE": "slim"
+      },
+      "enabled": true
+    },
+    "yandex-tracker": {
+      "type": "remote",
+      "url": "https://mcp.tracker.yandex.net/mcp",
+      "headers": {
+        "Authorization": "OAuth {file:./secrets/TRACKER_OAUTH}",
+        "X-Cloud-Org-ID": "{file:./secrets/TRACKER_ORG_ID}"
+      },
+      "enabled": true
+    }
+  }
+}
