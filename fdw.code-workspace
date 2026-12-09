@@ -1,0 +1,30 @@
+{
+    "folders": [
+        {
+            "path": ".",
+            "name": ".workspace"
+        },
+        {
+            "path": "../capybara-crm-ui",
+            "name": "CRM"
+        },
+        {
+            "path": "../lk-frontend",
+            "name": "LkFront"
+        },
+        {
+            "path": "../lk-backend",
+            "name": "LkBack"
+        }
+    ],
+    "settings": {
+        "editor.codeActionsOnSave": {
+            "source.fixAll.eslint": "explicit"
+        },
+        "eslint.workingDirectories": [
+            {
+                "mode": "auto"
+            }
+        ]
+    }
+}
