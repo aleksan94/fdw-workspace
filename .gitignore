@@ -1,6 +1,7 @@
 /.env
 /.env.tunnel
-/.agents/
+/.agents/*
+!/.agents/skills/
 /.aws/
 /.codex/
 /.kilo/secrets/
