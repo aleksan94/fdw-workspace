@@ -3,6 +3,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     environment:
       DB_HOST: "${FDW_LK_BACKEND_DB_HOST:-db}"
       DB_PORT: "${FDW_LK_BACKEND_DB_INTERNAL_PORT:-3306}"
@@ -24,3 +26,11 @@ services:
       MYSQL_USER: "${FDW_LK_BACKEND_DB_USERNAME:-laravel}"
     ports: !override
       - "${FDW_LK_BACKEND_DB_PORT:-3306}:3306"
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: backend-mailpit
+    restart: unless-stopped
+    ports:
+      - "${FDW_LK_BACKEND_MAILPIT_PORT:-8025}:8025"
+    networks:
+      - fordewind-network
