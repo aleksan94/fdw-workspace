@@ -1,13 +1,20 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
   "mcp": {
-    "figma": {
+    "figma_local": {
       "type": "local",
       "command": ["npx", "-y", "figma-developer-mcp", "--stdio"],
       "environment": {
         "FIGMA_API_KEY": "{file:./secrets/FIGMA_API_KEY}"
       },
       "enabled": true
+    },
+    // Официальный remote MCP Figma. Включить, когда Kilo/OpenCode появится в Figma MCP catalog:
+    // сейчас Figma отклоняет регистрацию клиента (HTTP 403 на /v1/oauth/mcp/register).
+    "figma_official": {
+      "type": "remote",
+      "url": "https://mcp.figma.com/mcp",
+      "enabled": false
     },
     "gitlab": {
       "type": "local",
