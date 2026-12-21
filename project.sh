@@ -47,6 +47,11 @@ YAML
     done
 }
 
+build_image() {
+    cd "$project_path"
+    build_proxy_override | "${project_compose[@]}" -f - build "$build_service"
+}
+
 sync_project_env() (
     local file=$1 temporary
     shift
@@ -128,8 +133,7 @@ reinstall_dependencies() (
 
 case "${2:-install}" in
     build)
-        cd "$project_path"
-        build_proxy_override | "${project_compose[@]}" -f - build "$build_service"
+        build_image
         ;;
     start)
         cd "$project_path"
