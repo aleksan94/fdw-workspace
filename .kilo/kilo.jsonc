@@ -30,7 +30,10 @@
     },
     "playwright": {
       "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest", "--browser=chromium", "--viewport-size=1440,900"],
+      "command": ["npx", "-y", "@playwright/mcp@0.0.88", "--browser=chromium", "--viewport-size=1440,900", "--output-dir=/home/alex/projects/fdw/.workspace/local/playwright"],
+      "environment": {
+        "LD_LIBRARY_PATH": "/home/alex/.local/share/playwright-deps/usr/lib/x86_64-linux-gnu"
+      },
       "enabled": true
     }
   }
