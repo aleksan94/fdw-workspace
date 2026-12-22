@@ -1,0 +1,49 @@
+setupAgentStartupPolicy: wait-for-setup
+
+scripts:
+  setup: |
+    root="${ORCA_WORKTREE_PATH:-$PWD}"
+    if [ ! -f "$root/.orca-task-folder.json" ]; then
+      root="$(dirname -- "$root")"
+    fi
+    if [ ! -f "$root/.orca-task-folder.json" ]; then
+      printf '%s\n' 'FDW Setup: нужен изолированный Task Folder Orca.' >&2
+      exit 1
+    fi
+
+    cd "$root"
+    if [ -r .workspace/AGENTS.md ]; then
+      checkout=.workspace
+    elif [ -r workspace/AGENTS.md ]; then
+      checkout=workspace
+    else
+      printf '%s\n' 'FDW Setup: включи .workspace в Repos при создании задачи.' >&2
+      exit 1
+    fi
+
+    if [ ! -d "$checkout/.agents/skills" ]; then
+      printf '%s\n' 'FDW Setup: каталог skills отсутствует в checkout инструкций.' >&2
+      exit 1
+    fi
+
+    mkdir -p .agents
+    if [ ! -e .agents/skills ] && [ ! -L .agents/skills ]; then
+      staging="$(mktemp -d .agents/fdw-skills.XXXXXX)"
+      trap 'rm -rf -- "$staging"' EXIT
+      cp -a -- "$checkout/.agents/skills" "$staging/skills"
+      mv -nT -- "$staging/skills" .agents/skills
+      rm -rf -- "$staging"
+      trap - EXIT
+    fi
+
+    if [ ! -e AGENTS.md ] && [ ! -L AGENTS.md ]; then
+      (
+        set -C
+        exec > AGENTS.md
+        printf '%s\n\n' '# FDW в Orca'
+        printf 'Перед работой прочитай `%s/AGENTS.md` и правила затронутых проектов из `%s/projects/`.\n' "$checkout" "$checkout"
+        printf '%s\n' 'Разрешай относительные ссылки от каталога Markdown-файла, в котором они написаны.'
+        printf 'Команды `project.sh` запускай из `%s/`. Работай с checkout текущей задачи.\n' "$checkout"
+        printf '%s\n' 'Общие skills этой задачи доступны в `.agents/skills/`.'
+      )
+    fi
