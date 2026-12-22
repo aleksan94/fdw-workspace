@@ -27,12 +27,12 @@
       "enabled": true
     },
     "yandex-tracker": {
-      "type": "remote",
-      "url": "https://mcp.tracker.yandex.net/mcp",
-      "headers": {
-        "Authorization": "OAuth {file:./secrets/TRACKER_OAUTH}",
-        "X-Cloud-Org-ID": "{file:./secrets/TRACKER_ORG_ID}"
-      },
+      "type": "local",
+      "command": [
+        "bash",
+        "-c",
+        "exec npx -y mcp-remote https://mcp.tracker.yandex.net/mcp --no-oauth --header \"Authorization: OAuth $(tr -d '\\r\\n' < .kilo/secrets/TRACKER_OAUTH)\" --header \"X-Cloud-Org-ID: $(tr -d '\\r\\n' < .kilo/secrets/TRACKER_ORG_ID)\""
+      ],
       "enabled": true
     },
     "playwright": {
