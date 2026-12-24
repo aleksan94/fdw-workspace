@@ -166,6 +166,28 @@ case "${2:-install}" in
         shift 2
         exec "${project_compose[@]}" exec -w /var/www/html "$build_service" php "$script" "$@"
         ;;
+    run-php-dir)
+        if [[ ! -v php_app_dir ]]; then
+            printf '%s\n' 'Запуск run.php доступен для CRM и LkBack.' >&2
+            exit 2
+        fi
+
+        script_dir=${3:-}
+        if [[ ! "$script_dir" =~ ^[[:alnum:]_-]+$ ]]; then
+            printf '%s\n' 'Укажите папку скрипта в .vscode/scripts.' >&2
+            exit 2
+        fi
+
+        script=".vscode/scripts/$script_dir/run.php"
+        cd "$project_path"
+        if [[ ! -f "$php_app_dir/$script" ]]; then
+            printf 'Создайте локальный скрипт %s.\n' "$project_path/$php_app_dir/$script" >&2
+            exit 1
+        fi
+
+        shift 3
+        exec "${project_compose[@]}" exec -w /var/www/html "$build_service" php "$script" "$@"
+        ;;
     compose)
         cd "$project_path"
         shift 2
@@ -190,7 +212,7 @@ case "${2:-install}" in
         install_dependencies
         ;;
     *)
-        printf '%s\n' 'Укажите действие: install, build, start, exec, run-php, compose, repair-deps или rotate-db-passwords.' >&2
+        printf '%s\n' 'Укажите действие: install, build, start, exec, run-php, run-php-dir, compose, repair-deps или rotate-db-passwords.' >&2
         exit 2
         ;;
 esac

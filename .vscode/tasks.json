@@ -109,6 +109,19 @@
             "problemMatcher": []
         },
         {
+            "label": "FDW | Запустить run.php из папки",
+            "detail": "Запускает .vscode/scripts/<папка>/run.php в выбранном проекте.",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder:.workspace}/project.sh",
+                "${input:fdwDatabaseProject}",
+                "run-php-dir",
+                "${input:fdwScriptDir}"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "FDW | Запустить SSH-туннели",
             "detail": "Параллельно запускает туннели REST API и MariaDB.",
             "dependsOn": [
@@ -191,6 +204,11 @@
             "type": "promptString",
             "description": "Команда внутри контейнера приложения",
             "default": "sh"
+        },
+        {
+            "id": "fdwScriptDir",
+            "type": "promptString",
+            "description": "Папка скрипта в .vscode/scripts (например, app-status-change запустит app-status-change/run.php)"
         }
     ]
 }
