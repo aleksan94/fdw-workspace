@@ -5,4 +5,5 @@
 /.aws/
 /.codex/
 /.kilo/secrets/
+/.kilo/plans/
 /local/
